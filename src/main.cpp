@@ -81,10 +81,11 @@ int main() {
             0xd8,0x96,
             0x01,0x01
         };
-        unsigned char fullResponse[12 + sizeof(question)+sizeof(answer)];
+        u_int32_t total_size=12 + sizeof(question)+sizeof(answer);
+        unsigned char fullResponse[total_size];
         std::memcpy(fullResponse, header, 12);
         std::memcpy(fullResponse + 12, question, sizeof(question));
-        std::memcpy(fullResponse+sizeof(fullResponse),answer,sizeof(answer));
+        std::memcpy(fullResponse+12+sizeof(question),answer,sizeof(answer));
        // Send response
        if (sendto(udpSocket, fullResponse, sizeof(fullResponse), 0, reinterpret_cast<struct sockaddr*>(&clientAddress), sizeof(clientAddress)) == -1) {
            perror("Failed to send response");
