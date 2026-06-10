@@ -81,12 +81,11 @@ int main() {
         // 4. Combine into final response
         unsigned char answer[] = {
             0xc0,0x0c,
-            0x01,0x01,
-            0x00,0x00,
-            0x01,0x2c,
+            0x00,0x01,
+            0x00,0x01,
+            0x00,0x00,0x01,0x2c,
             0x00,0x04,
-            0xd8,0x96,
-            0x01,0x01
+            0xd8,0x96,0x01,0x01
         };
         u_int32_t total_size=12 + sizeof(question)+sizeof(answer);
         unsigned char fullResponse[total_size];
