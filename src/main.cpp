@@ -60,9 +60,9 @@ int main() {
        
        // Create an empty response
     //    char response[1] = { '\0' };
-       unsigned char response[12] = {0x00, 0x00, 1 << 7, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+       unsigned char header[12] = {0x00, 0x00, 1 << 7, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
        uint16_t packet_id = htons(1234);
-       std::memcpy(response, &packet_id, sizeof(packet_id));
+       std::memcpy(header, &packet_id, sizeof(packet_id));
         unsigned char question[] = {
             0x0c, 'c', 'o', 'd', 'e', 'c', 'r', 'a', 'f', 't', 'e', 'r', 's', 
             0x02, 'i', 'o', 
@@ -73,10 +73,10 @@ int main() {
 
         // 4. Combine into final response
         unsigned char fullResponse[12 + sizeof(question)];
-        std::memcpy(fullResponse, response, 12);
+        std::memcpy(fullResponse, header, 12);
         std::memcpy(fullResponse + 12, question, sizeof(question));
        // Send response
-       if (sendto(udpSocket, response, sizeof(response), 0, reinterpret_cast<struct sockaddr*>(&clientAddress), sizeof(clientAddress)) == -1) {
+       if (sendto(udpSocket, fullResponse, sizeof(fullResponse), 0, reinterpret_cast<struct sockaddr*>(&clientAddress), sizeof(clientAddress)) == -1) {
            perror("Failed to send response");
        }
    }
