@@ -72,9 +72,6 @@ int main() {
         };
 
         // 4. Combine into final response
-        unsigned char fullResponse[12 + sizeof(question)];
-        std::memcpy(fullResponse, header, 12);
-        std::memcpy(fullResponse + 12, question, sizeof(question));
         unsigned char answer[] = {
             0xc0,0x0c,
             0x01,0x01,
@@ -84,6 +81,9 @@ int main() {
             0xd8,0x96,
             0x01,0x01
         };
+        unsigned char fullResponse[12 + sizeof(question)+sizeof(answer)];
+        std::memcpy(fullResponse, header, 12);
+        std::memcpy(fullResponse + 12, question, sizeof(question));
         std::memcpy(fullResponse+sizeof(fullResponse),answer,sizeof(answer));
        // Send response
        if (sendto(udpSocket, fullResponse, sizeof(fullResponse), 0, reinterpret_cast<struct sockaddr*>(&clientAddress), sizeof(clientAddress)) == -1) {
