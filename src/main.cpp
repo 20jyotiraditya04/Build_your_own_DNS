@@ -87,7 +87,7 @@ int main() {
         std::memcpy(fullResponse + 12, question, sizeof(question));
         std::memcpy(fullResponse+12+sizeof(question),answer,sizeof(answer));
        // Send response
-       if (sendto(udpSocket, fullResponse, sizeof(fullResponse), 0, reinterpret_cast<struct sockaddr*>(&clientAddress), sizeof(clientAddress)) == -1) {
+       if (sendto(udpSocket, fullResponse, total_size, 0, reinterpret_cast<struct sockaddr*>(&clientAddress), sizeof(clientAddress)) == -1) {
            perror("Failed to send response");
        }
    }
