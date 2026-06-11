@@ -73,12 +73,12 @@ int main() {
        unsigned char header[12] = {
             c0, c1,             // PID
             c2, c3,             // 
-            0x00, 0x01,         // QDCOUNT
-            0x00, 0x01,         // ANCOUNT
+            buffer[4], buffer[5],         // QDCOUNT
+            buffer[4], buffer[5],         // ANCOUNT
             0x00, 0x00,         // NSCOUNT
             0x00, 0x00          // ARCOUNT
         };
-        int QDCOUNT=header[4]*16+header[5];
+        int QDCOUNT=header[4]*256+header[5];
 
         int current_idx=12;
 
@@ -90,18 +90,13 @@ int main() {
                 current_idx+=label_len+1;
             }
             current_idx+=1;
+            current_idx+=4;
         }
-        int total_question_size=current_idx+4-12;
+        int total_question_size=current_idx-12;
         unsigned char question[total_question_size];
         memcpy(question,&buffer[12],total_question_size);
         // 4. Combine into final response
-        unsigned char answer[] = {
-            0xc0,0x0c,
-            0x00,0x01,
-            0x00,0x01,
-            0x00,0x00,0x01,0x2c,
-            0x00,0x04,
-            0xd8,0x96,0x01,0x01,
+        unsigned char metadata[]={
             0xc0,0x0c,
             0x00,0x01,
             0x00,0x01,
@@ -109,6 +104,14 @@ int main() {
             0x00,0x04,
             0xd8,0x96,0x01,0x01
         };
+        int answer_size=QDCOUNT*sizeof(metadata);
+        unsigned char answer[answer_size];
+        int idx=0;
+        for(int i=0;i<QDCOUNT;i++)
+        {
+            idx=i*sizeof(metadata);
+            memcpy(answer+idx,metadata,sizeof(metadata));
+        }
         u_int32_t total_size=12 + sizeof(question)+sizeof(answer);
         unsigned char fullResponse[total_size];
         std::memcpy(fullResponse, header, 12);
