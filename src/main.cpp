@@ -87,7 +87,7 @@ int main() {
         current_idx+=1;
         int total_question_size=current_idx+4-12;
         unsigned char question[total_question_size];
-        memcpy(question,&buffer,total_question_size);
+        memcpy(question,&buffer[12],total_question_size);
         // 4. Combine into final response
         unsigned char answer[] = {
             0xc0,0x0c,
