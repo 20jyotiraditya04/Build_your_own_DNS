@@ -63,17 +63,21 @@ int main() {
        unsigned char c0=buffer[0];
        unsigned char c1=buffer[1];
        unsigned char c2=1<<7;
+       unsigned char opcode=(buffer[2]>>3)&0x0F;
+       unsigned char c3=0x00;
+       if(opcode!=0)
+       {
+            c3=4;
+       }
        c2|=(buffer[2]&0x79);
        unsigned char header[12] = {
             c0, c1,             // PID
-            c2, 0x00,           // 
+            c2, c3,             // 
             0x00, 0x01,         // QDCOUNT
             0x00, 0x01,         // ANCOUNT
             0x00, 0x00,         // NSCOUNT
             0x00, 0x00          // ARCOUNT
         };
-       uint16_t packet_id = htons(1234);
-       std::memcpy(header, &packet_id, sizeof(packet_id));
         unsigned char question[] = {
             0x0c, 'c', 'o', 'd', 'e', 'c', 'r', 'a', 'f', 't', 'e', 'r', 's', 
             0x02, 'i', 'o', 
