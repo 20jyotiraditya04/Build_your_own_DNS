@@ -44,7 +44,7 @@ int main() {
    }
 
    int bytesRead;
-   char buffer[512];
+   unsigned char buffer[512];
    socklen_t clientAddrLen = sizeof(clientAddress);
 
    while (true) {
