@@ -78,13 +78,20 @@ int main() {
             0x00, 0x00,         // NSCOUNT
             0x00, 0x00          // ARCOUNT
         };
-        unsigned char question[] = {
-            0x0c, 'c', 'o', 'd', 'e', 'c', 'r', 'a', 'f', 't', 'e', 'r', 's', 
-            0x02, 'i', 'o', 
-            0x00,       // End of name
-            0x00, 0x01, // Type A (IPv4)
-            0x00, 0x01  // Class IN (Internet)
-        };
+        unsigned char question_buffer_size=1;
+        unsigned char domain_name_len=buffer[12];
+        question_buffer_size+=domain_name_len;
+        domain_name_len+=buffer[12+domain_name_len+1]+1;
+        unsigned char question[domain_name_len+5];
+        for(int i=0;i<domain_name_len;i++)
+        {
+            question[i]=buffer[12+i];
+        }
+        question[domain_name_len]=0x00;
+        question[domain_name_len+1]=0x00;
+        question[domain_name_len+2]=0x01;
+        question[domain_name_len+3]=0x00;
+        question[domain_name_len+4]=0x01;
 
         // 4. Combine into final response
         unsigned char answer[] = {
