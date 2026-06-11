@@ -60,13 +60,17 @@ int main() {
        
        // Create an empty response
     //    char response[1] = { '\0' };
+       unsigned char c0=buffer[0];
+       unsigned char c1=buffer[1];
+       unsigned char c2=1<<7;
+       c2|=(buffer[2]&1);
        unsigned char header[12] = {
-            0x00, 0x00,
-            0x81, 0x00,
-            0x00, 0x01,
-            0x00, 0x01,
-            0x00, 0x00,
-            0x00, 0x00
+            c0, c1,             // PID
+            c2, 0x00,           // 
+            0x00, 0x01,         // QDCOUNT
+            0x00, 0x01,         // ANCOUNT
+            0x00, 0x00,         // NSCOUNT
+            0x00, 0x00          // ARCOUNT
         };
        uint16_t packet_id = htons(1234);
        std::memcpy(header, &packet_id, sizeof(packet_id));
