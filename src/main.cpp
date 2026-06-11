@@ -63,7 +63,7 @@ int main() {
        unsigned char c0=buffer[0];
        unsigned char c1=buffer[1];
        unsigned char c2=1<<7;
-       c2|=(buffer[2]&1);
+       c2|=(buffer[2]&0x79);
        unsigned char header[12] = {
             c0, c1,             // PID
             c2, 0x00,           // 
