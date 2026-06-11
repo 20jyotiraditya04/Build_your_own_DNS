@@ -78,18 +78,30 @@ int main() {
             0x00, 0x00,         // NSCOUNT
             0x00, 0x00          // ARCOUNT
         };
+        int QDCOUNT=header[4]*2+header[5];
+
         int current_idx=12;
-        while(buffer[current_idx]!=0x00)
+
+        for(int i=0;i<QDCOUNT;i++)
         {
-            unsigned char label_len=buffer[current_idx];
-            current_idx+=label_len+1;
+            while(buffer[current_idx]!=0x00)
+            {
+                unsigned char label_len=buffer[current_idx];
+                current_idx+=label_len+1;
+            }
+            current_idx+=1;
         }
-        current_idx+=1;
         int total_question_size=current_idx+4-12;
         unsigned char question[total_question_size];
         memcpy(question,&buffer[12],total_question_size);
         // 4. Combine into final response
         unsigned char answer[] = {
+            0xc0,0x0c,
+            0x00,0x01,
+            0x00,0x01,
+            0x00,0x00,0x01,0x2c,
+            0x00,0x04,
+            0xd8,0x96,0x01,0x01,
             0xc0,0x0c,
             0x00,0x01,
             0x00,0x01,
