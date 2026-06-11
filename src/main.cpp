@@ -78,7 +78,7 @@ int main() {
             0x00, 0x00,         // NSCOUNT
             0x00, 0x00          // ARCOUNT
         };
-        int QDCOUNT=header[4]*2+header[5];
+        int QDCOUNT=header[4]*16+header[5];
 
         int current_idx=12;
 
